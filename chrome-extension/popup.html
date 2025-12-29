@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Analyzer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 350px;
+      min-height: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 0;
+    }
+
+    .header {
+      background: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      border-radius: 10px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    h1 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .status {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .status-icon {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+
+    .status-text {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .button {
+      background: white;
+      border: none;
+      padding: 12px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: 14px;
+      text-align: left;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .button:active {
+      transform: translateY(0);
+    }
+
+    .button-icon {
+      font-size: 18px;
+    }
+
+    .button-text {
+      flex: 1;
+      color: #333;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #E1306C;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #999;
+      margin-top: 3px;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.2);
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-size: 12px;
+      color: white;
+      text-align: center;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .loading.active {
+      display: block;
+    }
+
+    .spinner {
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 10px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .section-title {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-left: 5px;
+    }
+
+    .results-list {
+      background: white;
+      border-radius: 10px;
+      margin-top: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      color: white;
+    }
+
+    .results-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .results-count {
+      background: rgba(255,255,255,0.3);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .results-content {
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .results-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .results-content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    .results-content::-webkit-scrollbar-thumb {
+      background: #E1306C;
+      border-radius: 10px;
+    }
+
+    .results-content::-webkit-scrollbar-thumb:hover {
+      background: #bc1888;
+    }
+
+    .result-item {
+      padding: 8px 10px;
+      margin: 3px 0;
+      background: #f8f9fa;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-item::before {
+      content: "👤";
+      font-size: 14px;
+    }
+
+    .result-item:hover {
+      background: #e9ecef;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📊</div>
+    <h1>Instagram Analyzer</h1>
+    <div class="subtitle">Анализ подписок и подписчиков</div>
+  </div>
+
+  <div class="content">
+    <div class="status" id="status">
+      <div class="status-icon">🔍</div>
+      <div class="status-text">Откройте Instagram</div>
+    </div>
+
+    <div class="stats" id="stats" style="display: none;">
+      <div class="stat-card">
+        <div class="stat-number" id="followingCount">0</div>
+        <div class="stat-label">Подписки</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="followersCount">0</div>
+        <div class="stat-label">Подписчики</div>
+      </div>
+    </div>
+
+    <div class="section-title">Действия</div>
+
+    <button class="button" id="extractBtn">
+      <span class="button-icon">🔍</span>
+      <span class="button-text">Найти имена</span>
+    </button>
+
+    <button class="button" id="loadAllBtn">
+      <span class="button-icon">⏳</span>
+      <span class="button-text">Загрузить всех (авто)</span>
+    </button>
+
+    <button class="button" id="compareBtn">
+      <span class="button-icon">📊</span>
+      <span class="button-text">Сравнить списки</span>
+    </button>
+
+    <button class="button" id="clearBtn">
+      <span class="button-icon">🧹</span>
+      <span class="button-text">Очистить данные</span>
+    </button>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div>Загрузка...</div>
+    </div>
+
+    <div class="info-box">
+      💡 Откройте страницу подписок или подписчиков в Instagram и нажмите "Загрузить всех"
+    </div>
+
+    <div id="resultsList" class="results-list" style="display: none;">
+      <div class="results-header">
+        <span class="results-title">Не взаимные подписки:</span>
+        <span class="results-count" id="resultsCount">0</span>
+      </div>
+      <div class="results-content" id="resultsContent"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

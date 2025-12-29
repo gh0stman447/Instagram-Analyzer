@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+# 📊 Instagram Analyzer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Chrome расширение для анализа подписок и подписчиков в Instagram.
 
-## Available Scripts
+![Version](https://img.shields.io/badge/version-1.0-blue)
+![Chrome](https://img.shields.io/badge/chrome-extension-green)
+![License](https://img.shields.io/badge/license-MIT-yellow)
 
-In the project directory, you can run:
+## ✨ Возможности
 
-### `npm start`
+- 🔍 Извлечение списка всех подписок
+- 👥 Извлечение списка всех подписчиков
+- 📊 Сравнение списков и поиск не взаимных подписок
+- 💾 Локальное хранение данных (без отправки на серверы)
+- 📋 Копирование результатов в буфер обмена
+- 🎨 Красивый интерфейс в стиле Instagram
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📥 Установка
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Способ 1: Скачать готовый релиз (Рекомендуется)
 
-### `npm test`
+1. Перейдите в раздел [Releases](../../releases)
+2. Скачайте последнюю версию `instagram-analyzer-v1.0.zip`
+3. Распакуйте архив
+4. Откройте Chrome и введите: `chrome://extensions/`
+5. Включите "Режим разработчика" (правый верхний угол)
+6. Нажмите "Загрузить распакованное расширение"
+7. Выберите папку `chrome-extension` из архива
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Подробная инструкция: [INSTALL.md](INSTALL.md)
 
-### `npm run build`
+### Способ 2: Клонировать репозиторий
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/ВАШ_USERNAME/instagram-analyzer.git
+cd instagram-analyzer
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Затем следуйте шагам 4-7 из способа 1.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🎯 Как использовать
 
-### `npm run eject`
+1. Откройте [Instagram](https://instagram.com) и войдите в аккаунт
+2. Перейдите на свой профиль
+3. Нажмите **"Подписки"** (откроется модальное окно)
+4. Нажмите на иконку расширения в панели Chrome
+5. Нажмите **"Загрузить всех (авто)"**
+6. **Важно!** Прокрутите список вручную до конца
+7. Расширение автоматически соберет все имена
+8. Повторите для **"Подписчиков"**
+9. Нажмите **"Сравнить списки"**
+10. Результат появится в popup и скопируется в буфер обмена
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔧 Технологии
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Chrome Extension Manifest V3
+- Vanilla JavaScript
+- Chrome Storage API
+- Modern CSS (Gradients, Flexbox, Grid)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🛡️ Безопасность и приватность
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- ✅ Все данные хранятся **локально** в вашем браузере
+- ✅ **Никакие данные не отправляются** на внешние серверы
+- ✅ Исходный код **открыт** и доступен для проверки
+- ✅ Расширение работает только на страницах Instagram
+- ⚠️ Instagram может ограничить доступ при слишком частом использовании
 
-## Learn More
+## ⚠️ Ограничения
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Требует ручной прокрутки списков (автоскролл не работает из-за ограничений Instagram)
+- Может срабатывать медленно на больших списках (1000+ подписок)
+- Instagram может временно блокировать доступ при частом использовании
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🐛 Решение проблем
 
-### Code Splitting
+**Расширение не находит имена:**
+- Убедитесь, что модальное окно со списком подписок/подписчиков открыто
+- Попробуйте прокрутить список вручную
+- Перезагрузите страницу Instagram
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**Данные не сохраняются:**
+- Проверьте, что браузер не в режиме инкогнито
+- Убедитесь, что у расширения есть разрешение на хранение данных
 
-### Analyzing the Bundle Size
+**Другие проблемы:**
+- Откройте консоль (F12) и проверьте наличие ошибок
+- Создайте [Issue](../../issues) с описанием проблемы
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📝 Roadmap
 
-### Making a Progressive Web App
+- [ ] Автоматический скролл (если найдется решение)
+- [ ] Экспорт в CSV/JSON
+- [ ] Статистика по датам
+- [ ] Поддержка других браузеров (Firefox, Edge)
+- [ ] Темная тема
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📄 Лицензия
 
-### Advanced Configuration
+MIT License - используйте свободно, но на свой риск.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Проект создан в образовательных целях.
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**⚠️ Disclaimer:** Этот проект не связан с Instagram, Meta или Facebook. Используйте на свой риск.
